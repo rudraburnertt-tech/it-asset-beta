@@ -1,0 +1,175 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  EMPLOYEE
+  MANAGER
+  IT_MANAGER
+  PROCUREMENT
+  ADMIN
+}
+
+enum AssetStatus {
+  ACTIVE
+  INACTIVE
+  MAINTENANCE
+  RETIRED
+}
+
+enum AssetType {
+  LAPTOP
+  DESKTOP
+  MONITOR
+  MOBILE
+  TABLET
+  SERVER
+  NETWORK
+  PRINTER
+  OTHER
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum RequestType {
+  NEW_ASSET
+  REPLACEMENT
+  MAINTENANCE
+  RETURN
+  DISPOSAL
+}
+
+enum RequestPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum DisposalMethod {
+  RECYCLING
+  DONATION
+  SALE
+  DESTRUCTION
+  RETURN_TO_VENDOR
+}
+
+enum DisposalStatus {
+  PENDING
+  APPROVED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      UserRole @default(EMPLOYEE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  assignedAssets Asset[]
+  requests       Request[]
+  disposals      Disposal[]
+
+  @@map("users")
+}
+
+model Asset {
+  id               String      @id @default(cuid())
+  tagNumber        String      @unique
+  name             String
+  type             AssetType
+  brand            String
+  model            String
+  serialNumber     String?
+  status           AssetStatus @default(ACTIVE)
+  purchaseDate     DateTime?
+  purchaseCost     Float?
+  warrantyEndDate  DateTime?
+  location         String?
+  notes            String?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  // Relations
+  assignedUser   User?       @relation(fields: [assignedUserId], references: [id])
+  assignedUserId String?
+  requests       Request[]
+  disposals      Disposal[]
+
+  @@map("assets")
+}
+
+model Request {
+  id                     String           @id @default(cuid())
+  type                   RequestType
+  title                  String
+  description            String
+  priority               RequestPriority  @default(MEDIUM)
+  status                 RequestStatus    @default(PENDING)
+  assetType              String?
+  assetBrand             String?
+  assetModel             String?
+  estimatedCost          Float?
+  justification          String?
+  requestedDeliveryDate  DateTime?
+  notes                  String?
+  rejectionReason        String?
+  createdAt              DateTime         @default(now())
+  updatedAt              DateTime         @updatedAt
+  approvedAt             DateTime?
+
+  // Relations
+  requester   User   @relation(fields: [requesterId], references: [id])
+  requesterId String
+  asset       Asset? @relation(fields: [assetId], references: [id])
+  assetId     String?
+
+  @@map("requests")
+}
+
+model Disposal {
+  id                    String          @id @default(cuid())
+  method                DisposalMethod
+  reason                String
+  status                DisposalStatus  @default(PENDING)
+  estimatedValue        Float?
+  actualValue           Float?
+  disposalCompany       String?
+  disposalDate          DateTime?
+  certificateReference  String?
+  notes                 String?
+  environmentalImpact   String?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  approvedAt            DateTime?
+  completedAt           DateTime?
+
+  // Relations
+  asset         Asset  @relation(fields: [assetId], references: [id])
+  assetId       String
+  requestedBy   User   @relation(fields: [requestedById], references: [id])
+  requestedById String
+
+  @@map("disposals")
+}
