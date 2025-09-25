@@ -1,28 +1,43 @@
 # IT Asset Management System
 
-A modern, enterprise-ready IT Asset Lifecycle Management System built with Next.js, NestJS, and PostgreSQL.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js Version](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.1.3-blue)](https://www.typescriptlang.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-14.0.4-black)](https://nextjs.org/)
+[![NestJS](https://img.shields.io/badge/NestJS-10.0.0-red)](https://nestjs.com/)
+
+A modern, enterprise-ready IT Asset Management System built with Next.js, NestJS, and PostgreSQL. This system provides comprehensive lifecycle management for IT assets including tracking, requests, approvals, and disposal management.
 
 ## 🚀 Features
 
-### Current Implementation
-- **Authentication & Authorization**: JWT-based auth with role-based access control
-- **Asset Management**: Complete CRUD operations for IT assets
-- **Request Management**: Asset request workflow with approvals
-- **Disposal Management**: Asset disposal tracking and compliance
-- **User Interface**: Responsive web application with role-based UI
-- **API Documentation**: Swagger/OpenAPI documentation
-- **Database**: PostgreSQL with Prisma ORM
-- **Containerization**: Docker support for development and production
+### ✅ Core Features
+- **Asset Management**: Complete CRUD operations for IT assets with categorization and status tracking
+- **Request Management**: Asset request workflow with approval processes and priority levels
+- **Disposal Management**: Environmentally responsible asset disposal with tracking and certificates
+- **User Management**: Role-based access control with 5 user roles (Employee, Manager, IT Manager, Procurement, Admin)
+- **Authentication & Authorization**: JWT-based security with bcrypt password hashing
+- **Responsive UI**: Modern, mobile-friendly interface built with Next.js and TailwindCSS
+- **API Documentation**: Comprehensive Swagger/OpenAPI documentation
+- **Database Management**: Prisma ORM with PostgreSQL support
 
-### User Roles
-- **Employee**: View assigned assets, create requests
-- **Manager**: Approve requests, view team assets
-- **IT Manager**: Manage assets, approve IT requests
-- **Procurement**: Handle purchase orders and vendor management
-- **Admin**: Full system access and user management
+### 🎯 Key Capabilities
+- **Asset Tracking**: Monitor asset lifecycle from procurement to disposal
+- **Request Workflow**: Streamlined approval process for asset requests
+- **Role-Based Access**: Granular permissions based on user roles
+- **Reporting**: Asset statistics and analytics dashboard
+- **Search & Filter**: Advanced filtering and search capabilities
+- **Audit Trail**: Complete history tracking for all operations
 
 ## 🏗️ Architecture
 
+### Technology Stack
+- **Frontend**: Next.js 14, React 18, TypeScript, TailwindCSS
+- **Backend**: NestJS, TypeScript, JWT Authentication
+- **Database**: PostgreSQL with Prisma ORM
+- **Infrastructure**: Docker, Docker Compose
+- **CI/CD**: GitHub Actions
+
+### System Architecture
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Frontend      │    │   Backend API   │    │   Database      │
@@ -31,32 +46,179 @@ A modern, enterprise-ready IT Asset Lifecycle Management System built with Next.
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
-## 🛠️ Tech Stack
+## 📋 Prerequisites
 
-### Frontend
-- **Next.js 14** with App Router
-- **TypeScript** for type safety
-- **TailwindCSS** for styling
-- **React Hook Form** + **Zod** for forms
-- **Axios** for API calls
+Before you begin, ensure you have the following installed:
+- **Node.js** (>= 18.0.0)
+- **npm** (>= 9.0.0)
+- **Docker** and **Docker Compose**
+- **Git**
 
-### Backend
-- **NestJS** framework
-- **TypeScript** for type safety
-- **Prisma** ORM
-- **JWT** authentication
-- **Swagger** API documentation
-- **Winston** logging
+## 🚀 Quick Start
 
-### Database
-- **PostgreSQL** (production)
-- **SQLite** (development)
-- **Prisma** for database operations
+### 1. Clone the Repository
+```bash
+git clone https://github.com/rudraburnertt-tech/it-asset-beta.git
+cd it-asset-beta
+```
 
-### Infrastructure
-- **Docker** & **Docker Compose**
-- **GitHub Actions** CI/CD
-- **Environment-based** configuration
+### 2. Install Dependencies
+```bash
+npm install
+```
+
+### 3. Environment Setup
+Copy the environment example files and configure them:
+
+```bash
+# Backend environment
+cp app/backend/env.example app/backend/.env
+
+# Frontend environment (if needed)
+cp app/frontend/.env.example app/frontend/.env.local
+```
+
+### 4. Start with Docker (Recommended)
+```bash
+# Start all services
+npm run docker:up
+
+# Or using Docker Compose directly
+docker-compose -f infra/docker-compose.yml up -d
+```
+
+### 5. Database Setup
+```bash
+# Generate Prisma client
+npm run db:generate
+
+# Run database migrations
+npm run db:migrate
+
+# Seed the database with sample data
+npm run db:seed
+```
+
+### 6. Access the Application
+- **Frontend**: http://localhost:3000
+- **Backend API**: http://localhost:3001
+- **API Documentation**: http://localhost:3001/api
+
+## 🛠️ Development
+
+### Local Development Setup
+
+#### Option 1: Docker Development (Recommended)
+```bash
+# Start all services in development mode
+npm run docker:up
+
+# View logs
+docker-compose -f infra/docker-compose.yml logs -f
+```
+
+#### Option 2: Local Development
+```bash
+# Start database
+docker-compose -f infra/docker-compose.yml up postgres -d
+
+# Install dependencies
+npm install
+
+# Start backend in development mode
+npm run dev:backend
+
+# In another terminal, start frontend
+npm run dev:frontend
+```
+
+### Available Scripts
+
+#### Root Level Scripts
+```bash
+npm run dev              # Start both frontend and backend
+npm run dev:backend      # Start only backend
+npm run dev:frontend     # Start only frontend
+npm run build            # Build all applications
+npm run test             # Run all tests
+npm run lint             # Lint all code
+npm run docker:up        # Start with Docker
+npm run docker:down      # Stop Docker containers
+```
+
+#### Database Scripts
+```bash
+npm run db:generate      # Generate Prisma client
+npm run db:migrate       # Run database migrations
+npm run db:seed          # Seed database with sample data
+```
+
+## 🗄️ Database Schema
+
+### Core Entities
+- **Users**: User management with role-based access
+- **Assets**: IT asset information and tracking
+- **Requests**: Asset request workflow management
+- **Disposals**: Asset disposal tracking and management
+
+### User Roles
+- **EMPLOYEE**: Basic user, can view assigned assets and create requests
+- **MANAGER**: Can approve requests and view team assets
+- **IT_MANAGER**: Full asset management capabilities
+- **PROCUREMENT**: Can manage procurement and vendor relationships
+- **ADMIN**: Full system administration access
+
+## 🔐 Authentication
+
+The system uses JWT-based authentication with the following features:
+- Secure password hashing with bcrypt
+- Role-based access control (RBAC)
+- HTTP-only cookies for token storage
+- Configurable token expiration
+
+### Default Admin User
+After seeding the database, you can log in with:
+- **Email**: admin@company.com
+- **Password**: admin123
+
+## 📚 API Documentation
+
+The API is fully documented with Swagger/OpenAPI. Access the interactive documentation at:
+- **Development**: http://localhost:3001/api
+- **Production**: https://your-domain.com/api
+
+### Key API Endpoints
+- `POST /auth/login` - User authentication
+- `GET /assets` - List assets with filtering
+- `POST /assets` - Create new asset
+- `GET /requests` - List requests
+- `POST /requests` - Create new request
+- `GET /disposals` - List disposals
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+npm run test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage
+npm run test:cov
+
+# Run end-to-end tests
+npm run test:e2e
+```
+
+## 🚀 Deployment
+
+For detailed deployment instructions, see [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+### Quick Deployment Options
+1. **Docker Compose** (Recommended for small to medium deployments)
+2. **Kubernetes** (For large-scale, production deployments)
+3. **Cloud Platforms** (AWS, Azure, GCP with container services)
 
 ## 📁 Project Structure
 
@@ -66,241 +228,80 @@ it-asset-management/
 │   ├── frontend/          # Next.js React Application
 │   │   ├── src/
 │   │   │   ├── app/       # App Router pages
-│   │   │   ├── components/# Reusable components
-│   │   │   ├── lib/       # API clients and utilities
+│   │   │   ├── lib/       # Utility functions
 │   │   │   └── types/     # TypeScript type definitions
-│   │   └── package.json
+│   │   └── public/        # Static assets
 │   └── backend/           # NestJS API Server
 │       ├── src/
+│       │   ├── assets/    # Asset management module
 │       │   ├── auth/      # Authentication module
-│       │   ├── users/     # User management
-│       │   ├── assets/    # Asset management
-│       │   ├── requests/  # Request management
-│       │   ├── disposals/ # Disposal management
-│       │   └── common/    # Shared utilities
-│       └── package.json
+│       │   ├── users/     # User management module
+│       │   ├── requests/  # Request management module
+│       │   └── disposals/ # Disposal management module
+│       └── test/          # Test files
 ├── db/                    # Database schema and migrations
-│   ├── schema.prisma
-│   ├── seed.ts
-│   └── package.json
-├── infra/                 # Infrastructure configuration
-│   ├── docker-compose.yml
-│   ├── ci-cd/
-│   └── Dockerfiles
-└── docs/                  # Documentation
-    └── ARCHITECTURE.md
+│   ├── schema.prisma      # Prisma schema
+│   └── seed.ts           # Database seeding script
+├── infra/                 # Infrastructure and DevOps
+│   ├── docker-compose.yml # Docker Compose configuration
+│   ├── ci-cd/            # CI/CD pipeline configurations
+│   └── k8s/              # Kubernetes manifests
+├── docs/                  # Documentation
+│   └── ARCHITECTURE.md   # System architecture documentation
+└── package.json          # Root package configuration
 ```
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+
-- Docker and Docker Compose
-- Git
-
-### 1. Clone the Repository
-```bash
-git clone <repository-url>
-cd it-asset-management
-```
-
-### 2. Install Dependencies
-```bash
-npm install
-```
-
-### 3. Start with Docker Compose
-```bash
-# Start all services
-docker-compose -f infra/docker-compose.yml up -d
-
-# Or start just the database for local development
-docker-compose -f infra/docker-compose.dev.yml up -d
-```
-
-### 4. Set Up Database
-```bash
-# Navigate to database directory
-cd db
-
-# Install dependencies
-npm install
-
-# Generate Prisma client
-npm run db:generate
-
-# Run migrations
-npm run db:migrate
-
-# Seed with sample data
-npm run db:seed
-```
-
-### 5. Start Development Servers
-```bash
-# From project root
-npm run dev
-```
-
-This will start:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:3001
-- API Documentation: http://localhost:3001/api/docs
-
-## 🔐 Demo Credentials
-
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | admin@company.com | admin123 |
-| IT Manager | itmanager@company.com | password123 |
-| Manager | manager@company.com | password123 |
-| Employee | employee1@company.com | password123 |
-
-## 📚 API Documentation
-
-Once the backend is running, visit http://localhost:3001/api/docs for interactive API documentation.
-
-### Key Endpoints
-- `POST /auth/login` - User authentication
-- `GET /assets` - List all assets
-- `POST /requests` - Create asset request
-- `GET /disposals` - List disposal requests
-
-## 🐳 Docker Commands
-
-```bash
-# Build and start all services
-docker-compose -f infra/docker-compose.yml up --build
-
-# Start only database
-docker-compose -f infra/docker-compose.dev.yml up postgres
-
-# Stop all services
-docker-compose -f infra/docker-compose.yml down
-
-# View logs
-docker-compose -f infra/docker-compose.yml logs -f
-```
-
-## 🧪 Testing
-
-```bash
-# Backend tests
-cd app/backend
-npm test
-
-# Frontend linting
-cd app/frontend
-npm run lint
-
-# Database operations
-cd db
-npm run db:generate
-npm run db:migrate
-npm run db:seed
-```
-
-## 📊 Development Scripts
-
-```bash
-# Install all dependencies
-npm install
-
-# Start all services in development
-npm run dev
-
-# Build all services
-npm run build
-
-# Run linting for all services
-npm run lint
-
-# Database operations
-npm run db:generate
-npm run db:migrate
-npm run db:seed
-```
-
-## 🔧 Environment Configuration
-
-### Backend Environment Variables
-```env
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/it_asset_management"
-JWT_SECRET="your-super-secret-jwt-key"
-JWT_EXPIRES_IN="24h"
-PORT=3001
-NODE_ENV="development"
-FRONTEND_URL="http://localhost:3000"
-LOG_LEVEL="info"
-```
-
-### Frontend Environment Variables
-```env
-NEXT_PUBLIC_API_URL="http://localhost:3001"
-```
-
-## 🚀 Deployment
-
-### Production Deployment
-1. Configure environment variables
-2. Build Docker images
-3. Run database migrations
-4. Deploy with Docker Compose or Kubernetes
-
-### CI/CD Pipeline
-The project includes GitHub Actions workflow for:
-- Automated testing
-- Docker image building
-- Deployment automation
-
-## 🛣️ Roadmap
-
-### Phase 1: Core Enhancements
-- [ ] Advanced reporting and analytics
-- [ ] Workflow engine for approvals
-- [ ] Barcode/QR code support
-- [ ] Email notifications
-
-### Phase 2: Integrations
-- [ ] NinjaOne API integration
-- [ ] DocuSign integration
-- [ ] Power BI integration
-- [ ] Active Directory integration
-
-### Phase 3: Advanced Features
-- [ ] AI-powered asset recommendations
-- [ ] Mobile application
-- [ ] Multi-tenant support
-- [ ] Advanced compliance features
 
 ## 🤝 Contributing
 
+We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
+
+### Development Workflow
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## 📄 License
+## 📝 License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 📞 Support
+## 🆘 Support
 
-For support and questions:
-- Create an issue in the repository
-- Check the documentation in `/docs`
-- Review the API documentation at `/api/docs`
+- **Documentation**: Check the [docs](./docs/) folder for detailed documentation
+- **Issues**: Report bugs and request features via [GitHub Issues](https://github.com/rudraburnertt-tech/it-asset-beta/issues)
+- **Discussions**: Join the conversation in [GitHub Discussions](https://github.com/rudraburnertt-tech/it-asset-beta/discussions)
+
+## 🗺️ Roadmap
+
+### Phase 1: Core Enhancements
+- [ ] Advanced reporting and analytics
+- [ ] Workflow engine with configurable approval processes
+- [ ] Barcode/QR code generation and scanning
+- [ ] Maintenance scheduling and reminders
+
+### Phase 2: Integration & Automation
+- [ ] Third-party integrations (NinjaOne, DocuSign, Power BI)
+- [ ] Procurement management system
+- [ ] Mobile application (React Native)
+- [ ] Active Directory/LDAP integration
+
+### Phase 3: Advanced Features
+- [ ] AI-powered asset lifecycle prediction
+- [ ] Compliance and audit enhancements
+- [ ] Multi-tenant support
+- [ ] Advanced analytics and insights
 
 ## 🙏 Acknowledgments
 
-- Built with modern web technologies
-- Designed for enterprise scalability
-- Following industry best practices
-- Comprehensive documentation and testing
+- Built with [Next.js](https://nextjs.org/)
+- Backend powered by [NestJS](https://nestjs.com/)
+- Database management with [Prisma](https://prisma.io/)
+- UI components with [TailwindCSS](https://tailwindcss.com/)
+- Icons by [Lucide](https://lucide.dev/)
 
 ---
 
-**Version**: 1.0.0  
-**Last Updated**: September 2024  
-**Next Review**: Q4 2024
+**Made with ❤️ by the IT Asset Management Team**
+
+For more information, visit our [GitHub repository](https://github.com/rudraburnertt-tech/it-asset-beta).
